@@ -105,19 +105,19 @@ Gamification.update();
         game.checkCirclePosition = function(circle) {
 
             // if the circle has gone past the RIGHT side of the screen then place it on the LEFT
-            if ( circle.x > canvas.width + 100) {
-                circle.x = -100;
+            if ( circle.x > canvas.width + circle.radius) {
+                circle.x = 0 - circle.radius;
             }
             
             // TODO 6 : YOUR CODE STARTS HERE //////////////////////
-            if ( circle.x < -100) {
-                circle.x = canvas.width + 100
+            if ( circle.x < 0 - circle.radius) {
+                circle.x = canvas.width + circle.radius
             }
-            if ( circle.y < -100) {
-                circle.y = canvas.height + 100
+            if ( circle.y < 0 - circle.radius) {
+                circle.y = canvas.height + circle.radius
             }
-            if ( circle.y > canvas.height + 100) {
-                circle.y = -100
+            if ( circle.y > canvas.height + circle.radius) {
+                circle.y = 0 - circle.radius
             }
 
 
