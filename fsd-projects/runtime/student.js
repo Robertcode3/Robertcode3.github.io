@@ -28,19 +28,19 @@ function generateLevel() {
 function create(obj) {
   // TODO 4: Create a game object based on its type and kind
   if (obj.type === "obstacle") {
-    MediaKeyMessageEvent("obstacle")
+    makeObstacle(obj)
   }
   if (obj.type === "enemy") {
-    MediaKeyMessageEvent("enemy")
+    makeEnemy(obj)
   }
   if (obj.type === "powerup") {
-    MediaKeyMessageEvent("powerup")
+    makePowerup(obj)
   }
   if (obj.type === "goal") {
-    MediaKeyMessageEvent("goal")
+    makeGoal(obj)
   }
   if (obj.type === "platform") {
-    MediaKeyMessageEvent("platform")
+    makePlatform(obj)
   }
 }
 
@@ -48,23 +48,34 @@ function filterObjects(type) {
   // TODO 5: Return only the game objects of the specified type
   var array = []
   for (var i = 0; i < gameObjects.length; i++) {
+    var currentObject = gameObjects[i]
     if (currentObject.type === type) {
-      array.push(currentObject.type)
+      array.push(currentObject)
     }
   }
-  return array
+    return array
 }
 
-function moveGameObjects(objectList) {
+function moveGameObjects(objectArray) {
   // TODO 6: Move all game objects of a single type based on speeds
-  for (var i = 0; i < objectList.length; i++) {
-    var currentObject = objectList[i]
-    currentObject.x += currentObject.speed -= currentLevel.speed
+  for (var i = 0; i < objectArray.length; i++) {
+    var currentObject = objectArray[i]
+    currentObject.x -= 5
   }
 }
 
 function handleProjectileCollisions() {
   // TODO 8: Handle collisions between projectiles and enemies
+  for (var i = 0; i < gameObjects.length; i++) {
+    var currentObject = gameObjects[i]
+    for (var j = 0; j < projectiles.length; j++) {
+      var currentProjectile = projectiles[j]
+      if (isCollidingWithProjectile(currentProjectile, currentObject) === true) {
+        handleProjectileObjectCollision(i, j)
+      }
+    }
+  }
+  
 }
 
 function handleHallebotGenericCollisions() {
