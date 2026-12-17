@@ -3,14 +3,16 @@ function moveScenery() {
   // TODO 2: Move background scenery based on current level speed
   for (var i = 0; i < scenery.building.instances.length; i++) {
     var buildingInstance = scenery.building.instances[i];
-    buildingInstance.x += buildingInstance.speedX + currentLevel.speed
+    buildingInstance.x += buildingInstance.speedX 
+    buildingInstance.x -= currentLevel.speed
    if (buildingInstance.x + buildingInstance.width <= 0) {
    buildingInstance.x = scenery.building.loopWidth; 
    }  
   }
   for (var i = 0; i < scenery.lamp.instances.length; i++) {
     var lampInstance = scenery.lamp.instances[i];
-    lampInstance.x += lampInstance.speedX + currentLevel.speed
+    lampInstance.x += lampInstance.speedX 
+    lampInstance.x -= currentLevel.speed
   if (lampInstance.x + lampInstance.width <= 0) {
     lampInstance.x = scenery.lamp.loopWidth
    }
@@ -56,11 +58,11 @@ function filterObjects(type) {
     return array
 }
 
-function moveGameObjects(objectArray) {
+function moveGameObjects(objectList) {
   // TODO 6: Move all game objects of a single type based on speeds
-  for (var i = 0; i < objectArray.length; i++) {
-    var currentObject = objectArray[i]
-    currentObject.x -= 5
+  for (var i = 0; i < objectList.length; i++) {
+    var currentObject = objectList[i]
+    currentObject.x -= currentLevel.speed
   }
 }
 
@@ -98,5 +100,7 @@ function triggerLevelTransition() {
   gameObjects = []
   if (currentLevelIndex >= LEVELS.length) {
     player.winConditionMet = true
+  } else {
+    generateLevel();
   }
 }
