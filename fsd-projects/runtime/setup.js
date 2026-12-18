@@ -32,12 +32,12 @@ const HUD_SETTINGS = {
 const gravity = 0.5; // how much is subtracted from speedY each frame
 const playerJumpStrength = 12; // this is subtracted from the speedY each jump
 
-const projectileSpeed = 8; // the speed of projectiles
+const projectileSpeed = 20; // the speed of projectiles
 const projectileDamage = 1; // how much damage a projectile does to an enemy
 const projectileBaseSize = 20; // starting width and height of projectiles (does not actually need to be betweenthe min and max if students want the projectile to start bigger or smaller)
 const projectileMinSize = 15; // minimum width and height of projectiles
 const projectileMaxSize = 35; // maximum width and height of projectiles
-const projectileFlickerRate = 2.5; // the amount of size change per frame for projectile flickering
+const projectileFlickerRate = 50; // the amount of size change per frame for projectile flickering
 
 let score = 0;
 let health = 100;
@@ -56,8 +56,8 @@ let firstTimeSetup = true;
 const player = {
   hitDx: undefined,
   hitDy: undefined,
-  hitBoxWidth: 50 * playerScale,
-  hitBoxHeight: 105 * playerScale,
+  hitBoxWidth: 40 * playerScale,
+  hitBoxHeight: 90 * playerScale,
   x: 50,
   y: groundY - 105 * playerScale,
   speedY: 0,
